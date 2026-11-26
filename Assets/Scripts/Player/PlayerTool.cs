@@ -238,6 +238,37 @@ public class PlayerTool : MonoBehaviour
         }
     }
 
+    public void RefreshEquipmentFromHotbar()
+    {
+        if (hotbarUI == null || hotbarUI.hotbarData == null)
+        {
+            selectedHotbarIndex = -1;
+            UnequipAllTools();
+            return;
+        }
+
+        if (selectedHotbarIndex < 0)
+        {
+            UnequipAllTools();
+            return;
+        }
+
+        HotbarSlotData slot =
+            hotbarUI.hotbarData.GetSlot(selectedHotbarIndex);
+
+        if (slot == null || slot.IsEmpty() || slot.item == null)
+        {
+            selectedHotbarIndex = -1;
+
+            UnequipAllTools();
+
+            hotbarUI.DeselectAll();
+            return;
+        }
+
+        EquipTool(slot.item);
+    }
+
     public void GiveAxe()
     {
         unlockedAxe = true;

@@ -9,6 +9,7 @@ public class DeathScreenUI : MonoBehaviour
     public GameObject respawnHint;
     public RespawnManager respawnManager;
     public PlayerGravestoneSpawner gravestoneSpawner;
+    public PlayerDeathInventory deathInventory;
 
     [Header("Timing")]
     public float fadeDelay = 0.5f;
@@ -22,8 +23,7 @@ public class DeathScreenUI : MonoBehaviour
     {
         if (canvasGroup == null)
         {
-            canvasGroup =
-                GetComponent<CanvasGroup>();
+            canvasGroup = GetComponent<CanvasGroup>();
         }
 
         HideInstant();
@@ -85,8 +85,7 @@ public class DeathScreenUI : MonoBehaviour
 
             if (canvasGroup != null)
             {
-                canvasGroup.alpha =
-                    progress;
+                canvasGroup.alpha = progress;
             }
 
             yield return null;
@@ -97,16 +96,74 @@ public class DeathScreenUI : MonoBehaviour
             canvasGroup.alpha = 1f;
         }
 
-        if (gravestoneSpawner != null)
-        {
-            gravestoneSpawner.SpawnGravestone();
-        }
-        else
+        if (gravestoneSpawner == null ||
+            deathInventory == null)
         {
             Debug.LogError(
-                "DeathScreenUI: GravestoneSpawner fehlt!"
+                "DeathScreenUI: GravestoneSpawner oder DeathInventory fehlt!"
             );
+
+            yield break;
         }
+
+        GameObject gravestone =
+            gravestoneSpawner.SpawnGravestone();
+
+        if (gravestone == null)
+            yield break;
+
+        LootContainer lootContainer =
+            gravestone.GetComponent<LootContainer>();
+
+        if (lootContainer == null)
+        {
+            Debug.LogError(
+                "DeathScreenUI: Grabstein besitzt keinen LootContainer!"
+            );
+
+            Destroy(gravestone);
+            yield break;
+        }
+
+        PlayerGravestone playerGravestone =
+            gravestone.GetComponent<PlayerGravestone>();
+
+        if (playerGravestone == null)
+        {
+            Debug.LogError(
+                "DeathScreenUI: PlayerGravestone-Komponente fehlt!"
+            );
+
+            Destroy(gravestone);
+            yield break;
+        }
+
+        if (deathInventory.hotbarData == null)
+        {
+            Debug.LogError(
+                "DeathScreenUI: HotbarData fehlt!"
+            );
+
+            Destroy(gravestone);
+            yield break;
+        }
+
+        lootContainer.Setup(
+            deathInventory.GetDeathLoot(),
+            null
+        );
+
+        playerGravestone.Initialize(
+            deathInventory.GetDeathInventory(),
+            deathInventory.hotbarData,
+            deathInventory.hotbarUI
+        );
+
+        deathInventory.ClearPendingLoot();
+
+        Debug.Log(
+            "DEATH SCREEN: Inventar mit Slotpositionen im Grabstein gespeichert."
+        );
     }
 
     private IEnumerator UnlockRespawnRoutine()
