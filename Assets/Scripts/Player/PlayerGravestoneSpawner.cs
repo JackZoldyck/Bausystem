@@ -2,22 +2,24 @@ using UnityEngine;
 
 public class PlayerGravestoneSpawner : MonoBehaviour
 {
+    [Header("Gravestone")]
     public GameObject gravestonePrefab;
 
     [Header("Ground Placement")]
+
     public LayerMask groundMask;
     public float raycastHeight = 3f;
     public float groundOffset = 0f;
 
-    public void SpawnGravestone()
+    public GameObject SpawnGravestone()
     {
         if (gravestonePrefab == null)
         {
             Debug.LogError(
-                "GRABSTEIN: Gravestone Prefab ist NICHT zugewiesen!"
+                "GRABSTEIN: Gravestone Prefab fehlt!"
             );
 
-            return;
+            return null;
         }
 
         Vector3 spawnPosition = transform.position;
@@ -45,10 +47,17 @@ public class PlayerGravestoneSpawner : MonoBehaviour
             );
         }
 
-        Instantiate(
-            gravestonePrefab,
-            spawnPosition,
-            Quaternion.identity
+        GameObject gravestone =
+            Instantiate(
+                gravestonePrefab,
+                spawnPosition,
+                Quaternion.identity
+            );
+
+        Debug.Log(
+            $"GRABSTEIN: Erzeugt bei {gravestone.transform.position}"
         );
+
+        return gravestone;
     }
 }

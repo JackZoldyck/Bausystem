@@ -7,8 +7,13 @@ public class PlayerHealth : MonoBehaviour, IDamageable
     public Animator animator;
     public CharacterController characterController;
 
+    [Header("Death HUD")]
+    public GameObject healthBar;
+    public GameObject staminaBar;
+
     public bool IsDead => isDead;
     public DeathScreenUI deathScreenUI;
+    public PlayerDeathInventory deathInventory;
 
     private bool isDead;
 
@@ -79,8 +84,24 @@ public class PlayerHealth : MonoBehaviour, IDamageable
 
         isDead = true;
 
+        if (healthBar != null)
+            healthBar.SetActive(false);
+
+        if (staminaBar != null)
+            staminaBar.SetActive(false);
 
         Debug.Log("Player ist gestorben.");
+
+        if (deathInventory != null)
+        {
+            deathInventory.CollectDeathLoot();
+        }
+        else
+        {
+            Debug.LogError(
+                "PlayerHealth: PlayerDeathInventory fehlt!"
+            );
+        }
 
         if (animator != null)
         {
@@ -143,6 +164,12 @@ public class PlayerHealth : MonoBehaviour, IDamageable
         {
             characterController.enabled = true;
         }
+
+        if (healthBar != null)
+            healthBar.SetActive(true);
+
+        if (staminaBar != null)
+            staminaBar.SetActive(true);
 
         Debug.Log("PLAYER: Respawn abgeschlossen");
     }

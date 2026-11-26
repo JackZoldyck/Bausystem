@@ -18,6 +18,8 @@ public class PlayerCombat : MonoBehaviour
     public float attackRadius = 1.2f;
     public LayerMask damageMask;
 
+    [Header("Axe Damage")]
+    public float axeEnemyDamage = 2f;
 
     private float nextAttackTime;
 
@@ -25,8 +27,7 @@ public class PlayerCombat : MonoBehaviour
     {
         if (playerHealth == null)
         {
-            playerHealth =
-                GetComponent<PlayerHealth>();
+            playerHealth = GetComponent<PlayerHealth>();
         }
     }
 
@@ -48,8 +49,11 @@ public class PlayerCombat : MonoBehaviour
         if (playerTool == null)
             return;
 
-        if (!playerTool.hasSword)
+        if (!playerTool.hasSword &&
+            !playerTool.hasAxe)
+        {
             return;
+        }
 
         if (buildManager != null &&
             buildManager.IsBuildModeActive())
@@ -80,39 +84,46 @@ public class PlayerCombat : MonoBehaviour
             return;
         }
 
+        bool usingSword = playerTool.hasSword;
+        bool usingAxe = playerTool.hasAxe && !usingSword;
+
+        if (!usingSword && !usingAxe)
+            return;
+
+        float damage =
+            usingSword
+                ? playerTool.swordDamage
+                : axeEnemyDamage;
+
         nextAttackTime =
             Time.time + attackCooldown;
 
-        playerTool.PlaySwordSwing();
+        if (usingSword)
+        {
+            playerTool.PlaySwordSwing();
+        }
 
         StartCoroutine(
-            SwordHitRoutine()
+            WeaponHitRoutine(damage)
         );
     }
 
-    private IEnumerator SwordHitRoutine()
+    private IEnumerator WeaponHitRoutine(float damage)
     {
-        yield return new WaitForSeconds(
-            hitDelay
-        );
+        yield return new WaitForSeconds(hitDelay);
 
         if (playerHealth != null &&
-            playerHealth.IsDead)
+            (playerHealth.IsDead ||
+             playerHealth.IsRespawning))
         {
             yield break;
         }
 
-        PerformSwordHit();
+        PerformWeaponHit(damage);
     }
 
-    private void PerformSwordHit()
+    private void PerformWeaponHit(float damage)
     {
-        if (playerHealth != null &&
-            playerHealth.IsDead)
-        {
-            return;
-        }
-
         if (attackPoint == null)
         {
             Debug.LogError(
@@ -130,55 +141,30 @@ public class PlayerCombat : MonoBehaviour
                 QueryTriggerInteraction.Collide
             );
 
-        Debug.Log(
-            $"Sword Hit Check: {hits.Length} Collider gefunden"
-        );
-
         HashSet<IDamageable> damagedTargets =
             new HashSet<IDamageable>();
 
         foreach (Collider hit in hits)
         {
-            Debug.Log(
-                $"Getroffen: {hit.name} | Layer: {LayerMask.LayerToName(hit.gameObject.layer)}"
-            );
-
             IDamageable damageable =
                 hit.GetComponentInParent<IDamageable>();
 
             if (damageable == null)
-            {
-                Debug.Log(
-                    $"Kein IDamageable bei {hit.name} gefunden"
-                );
-
                 continue;
-            }
 
-            if (damagedTargets.Contains(
-                damageable))
-            {
+            if (damagedTargets.Contains(damageable))
                 continue;
-            }
 
-            damagedTargets.Add(
-                damageable
-            );
-
-            Debug.Log(
-                $"IDamageable gefunden bei {hit.name}"
-            );
+            damagedTargets.Add(damageable);
 
             DamageInfo damageInfo =
                 new DamageInfo(
-                    playerTool.swordDamage,
+                    damage,
                     DamageType.Physical,
                     gameObject
                 );
 
-            damageable.TakeDamage(
-                damageInfo
-            );
+            damageable.TakeDamage(damageInfo);
         }
     }
 

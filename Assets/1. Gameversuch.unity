@@ -11031,6 +11031,7 @@ MonoBehaviour:
   respawnHint: {fileID: 256748991}
   respawnManager: {fileID: 1267921087}
   gravestoneSpawner: {fileID: 1598376919}
+  deathInventory: {fileID: 1598376920}
   fadeDelay: 1.5
   fadeDuration: 2
   respawnUnlockDelay: 4
@@ -11310,6 +11311,7 @@ GameObject:
   - component: {fileID: 1598376917}
   - component: {fileID: 1598376918}
   - component: {fileID: 1598376919}
+  - component: {fileID: 1598376920}
   m_Layer: 6
   m_Name: Player
   m_TagString: Player
@@ -11656,6 +11658,7 @@ MonoBehaviour:
   damageMask:
     serializedVersion: 2
     m_Bits: 512
+  axeEnemyDamage: 5
 --- !u!114 &1598376918
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11671,7 +11674,10 @@ MonoBehaviour:
   playerStats: {fileID: 1598376913}
   animator: {fileID: 302420857}
   characterController: {fileID: 1598376902}
+  healthBar: {fileID: 513220748}
+  staminaBar: {fileID: 706590047}
   deathScreenUI: {fileID: 1529849153}
+  deathInventory: {fileID: 1598376920}
 --- !u!114 &1598376919
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11691,6 +11697,22 @@ MonoBehaviour:
     m_Bits: 4096
   raycastHeight: 3
   groundOffset: 0
+--- !u!114 &1598376920
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1598376901}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8e239e95d9373d642bb4b52a61ef90cf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerDeathInventory
+  inventoryGrid: {fileID: 2094294028}
+  hotbarData: {fileID: 1144041446}
+  hotbarUI: {fileID: 1758723321}
+  playerTool: {fileID: 1598376911}
 --- !u!1 &1601907796
 GameObject:
   m_ObjectHideFlags: 0

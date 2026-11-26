@@ -40,6 +40,7 @@ public class LootContainer : MonoBehaviour
         if (worldVisual != null)
         {
             Destroy(worldVisual);
+            worldVisual = null;
         }
 
         if (visualPrefab != null)
@@ -75,10 +76,7 @@ public class LootContainer : MonoBehaviour
             );
         }
 
-        return string.Join(
-            ", ",
-            contentParts
-        );
+        return string.Join(", ", contentParts);
     }
 
     public string GetPromptText()
@@ -92,6 +90,16 @@ public class LootContainer : MonoBehaviour
     {
         if (inventoryGrid == null)
             return false;
+
+        PlayerGravestone gravestone =
+            GetComponent<PlayerGravestone>();
+
+        if (gravestone != null)
+        {
+            return gravestone.RestoreInventory(
+                inventoryGrid
+            );
+        }
 
         bool everythingCollected = true;
 

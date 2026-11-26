@@ -193,6 +193,8 @@ GameObject:
   - component: {fileID: 3928809017570018443}
   - component: {fileID: 6161248642938420317}
   - component: {fileID: 2763036750692251541}
+  - component: {fileID: 2129602114616946989}
+  - component: {fileID: 5455651564585960286}
   m_Layer: 0
   m_Name: PlayerGravestoneGlowing
   m_TagString: Untagged
@@ -296,6 +298,33 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 4300000, guid: 03ce185ea3194094497db8772a2637ba, type: 3}
+--- !u!114 &2129602114616946989
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1433110684496738670}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0487463a1d6c41c4bb2a6a2e21d66f9b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LootContainer
+  loot: []
+  worldVisual: {fileID: 0}
+--- !u!114 &5455651564585960286
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1433110684496738670}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 96349854a62cc1c4fa205ac8134a70dd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerGravestone
+  lootContainer: {fileID: 2129602114616946989}
 --- !u!1 &5095291913796686112
 GameObject:
   m_ObjectHideFlags: 0
